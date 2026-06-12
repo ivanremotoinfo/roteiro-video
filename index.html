@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roteiro de Vídeo | SuporteADV</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0d0d; color: #e0e0e0; padding: 24px 16px; }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  .header { text-align: center; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #222; }
+  h1 { font-size: 1.5rem; color: #008080; margin-bottom: 6px; }
+  .subtitle { font-size: 0.88rem; color: #888; line-height: 1.5; }
+  .brand { font-size: 0.78rem; margin-top: 8px; color: #555; }
+  .brand span.s { color: #8B00FF; font-weight: 700; }
+  .brand span.a { color: #008080; font-weight: 700; }
+
+  .card { background: #111; border-radius: 10px; border: 1px solid #222; border-left: 3px solid #8B00FF; padding: 20px 22px; margin-bottom: 14px; }
+  .card-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #008080; font-weight: 700; margin-bottom: 16px; }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+  .field.full { grid-column: 1 / -1; }
+  .field label { display: block; font-size: 0.78rem; color: #888; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 9px 11px; border: 1.5px solid #333; border-radius: 6px;
+    font-size: 0.92rem; color: #fff; background: #1a1a1a; transition: border-color 0.2s; resize: vertical;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: #008080; box-shadow: 0 0 0 2px rgba(0,128,128,0.2); }
+  .field select option { background: #1a1a1a; }
+
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab { flex: 1; min-width: 110px; padding: 9px; border-radius: 8px; border: 1.5px solid #333; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: #888; background: #1a1a1a; text-transform: uppercase; transition: all 0.18s; text-align: center; }
+  .tab:hover { border-color: #008080; color: #008080; }
+  .tab.ativo { background: #008080; border-color: #008080; color: #fff; }
+
+  .info-box { background: #0d1a1a; border: 1px solid #1a3a3a; border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.82rem; color: #666; line-height: 1.6; }
+  .info-box b { color: #008080; }
+
+  button.gerar { background: #008080; color: #fff; border: none; padding: 10px 26px; border-radius: 6px; font-size: 0.82rem; font-weight: 700; letter-spacing: 0.07em; cursor: pointer; transition: background 0.18s; text-transform: uppercase; }
+  button.gerar:hover { background: #006666; box-shadow: 0 0 10px rgba(0,128,128,0.4); }
+
+  /* Resultado */
+  .resultado { margin-top: 14px; display: none; }
+  .resultado.visible { display: block; }
+  .resultado-titulo { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #008080; font-weight: 700; margin-bottom: 12px; }
+
+  /* Timeline do roteiro */
+  .timeline { display: flex; flex-direction: column; gap: 0; margin-bottom: 16px; }
+  .tl-item { display: flex; gap: 14px; position: relative; padding-bottom: 18px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ''; position: absolute; left: 23px; top: 36px; bottom: 0; width: 2px; background: #1a3a3a;
+  }
+  .tl-item:last-child::before { display: none; }
+  .tl-marker { width: 48px; height: 48px; border-radius: 50%; background: #0a1a1a; border: 2px solid #008080; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.62rem; font-weight: 700; color: #008080; z-index: 1; }
+  .tl-marker .tl-icon { font-size: 1rem; }
+  .tl-content { flex: 1; background: #111; border-radius: 8px; border: 1px solid #1a1a1a; padding: 12px 14px; }
+  .tl-titulo { font-size: 0.78rem; font-weight: 700; color: #008080; text-transform: uppercase; margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .tl-tempo { color: #555; font-weight: 400; font-size: 0.72rem; }
+  .tl-texto { font-size: 0.88rem; color: #ccc; line-height: 1.6; white-space: pre-line; }
+  .tl-visual { font-size: 0.75rem; color: #555; margin-top: 6px; font-style: italic; }
+
+  /* Roteiro completo */
+  .roteiro-completo { background: #111; border-radius: 8px; border: 1px solid #222; overflow: hidden; margin-top: 14px; }
+  .rc-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #0a1a1a; }
+  .rc-titulo { font-size: 0.75rem; color: #008080; font-weight: 700; text-transform: uppercase; }
+  .btn-copiar-v { background: #1a1a1a; border: 1px solid #333; color: #888; padding: 5px 12px; border-radius: 5px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+  .btn-copiar-v:hover { border-color: #008080; color: #008080; }
+  .rc-texto { padding: 14px 16px; font-size: 0.85rem; color: #ccc; line-height: 1.8; white-space: pre-line; max-height: 400px; overflow-y: auto; }
+
+  .aviso { font-size: 0.72rem; color: #444; margin-top: 14px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>Roteiro de Vídeo</h1>
+    <p class="subtitle">Gere roteiros estruturados para Reels/TikTok jurídicos, com gancho, desenvolvimento, CTA e indicações visuais.</p>
+    <p class="brand"><span class="s">suporte</span><span class="a">ADV</span>.br — Ferramentas para Advogados</p>
+  </div>
+
+  <div class="card">
+    <div class="card-label">Tipo de Vídeo</div>
+    <div class="tabs" id="tabs-tipo">
+      <div class="tab ativo" onclick="setTipo('explicativo')">Explicativo</div>
+      <div class="tab" onclick="setTipo('mito')">Mito vs Verdade</div>
+      <div class="tab" onclick="setTipo('storytelling')">Storytelling</div>
+      <div class="tab" onclick="setTipo('humor')">Humor</div>
+      <div class="tab" onclick="setTipo('checklist')">Checklist Rápido</div>
+    </div>
+
+    <div class="info-box" id="info-tipo"></div>
+
+    <div class="form-grid">
+      <div class="field full"><label>Tema do vídeo</label>
+        <input type="text" id="tema" placeholder="Ex: O que fazer se você for demitido sem justa causa">
+      </div>
+      <div class="field full"><label>Pontos principais (1 por linha)</label>
+        <textarea id="pontos" rows="4" placeholder="Ex:\nAviso prévio de 30 dias\nFGTS + multa de 40%\nSeguro-desemprego\nGuia para sacar o FGTS"></textarea>
+      </div>
+      <div class="field"><label>Duração estimada</label>
+        <select id="duracao">
+          <option value="15">15 segundos</option>
+          <option value="30" selected>30 segundos</option>
+          <option value="60">60 segundos</option>
+          <option value="90">90 segundos</option>
+        </select>
+      </div>
+      <div class="field"><label>Tom de voz</label>
+        <select id="tom">
+          <option value="profissional">Profissional</option>
+          <option value="energetico">Energético / Dinâmico</option>
+          <option value="bahiano">Bahiano / Regional</option>
+        </select>
+      </div>
+      <div class="field"><label>CTA final</label>
+        <select id="cta">
+          <option value="seguir">Peça para seguir o perfil</option>
+          <option value="comentar">Peça para comentar</option>
+          <option value="whatsapp">Chame no WhatsApp</option>
+          <option value="salvar">Peça para salvar</option>
+        </select>
+      </div>
+    </div>
+    <button class="gerar" onclick="gerar()">GERAR ROTEIRO</button>
+  </div>
+
+  <div class="resultado" id="resultado">
+    <div class="resultado-titulo">📹 Roteiro em Blocos (Timeline)</div>
+    <div class="timeline" id="timeline"></div>
+
+    <div class="roteiro-completo">
+      <div class="rc-header">
+        <div class="rc-titulo">Roteiro completo (para copiar)</div>
+        <button class="btn-copiar-v" onclick="copiarRoteiro()">📋 Copiar tudo</button>
+      </div>
+      <div class="rc-texto" id="rc-texto"></div>
+    </div>
+
+    <p class="aviso">💡 Dicas de gravação: filme na vertical (9:16), em local bem iluminado, com boa qualidade de áudio. Use legendas (texto na tela) — a maioria assiste sem som. Grave o gancho (primeiros 3s) várias vezes até ficar natural.</p>
+  </div>
+
+</div>
+
+<script>
+let tipoAtual = 'explicativo';
+
+const infoTipos = {
+  explicativo: '<b>Explicativo:</b> Formato direto — explica um direito ou procedimento de forma clara e objetiva. Ótimo para "salvos".',
+  mito: '<b>Mito vs Verdade:</b> Quebra uma crença comum e apresenta a informação correta. Alto potencial de comentários e compartilhamentos.',
+  storytelling: '<b>Storytelling:</b> Conta uma situação/caso (sem identificar clientes) que ilustra o tema. Gera conexão emocional.',
+  humor: '<b>Humor:</b> Situação cômica relacionada ao dia a dia jurídico. Alto potencial de engajamento e viralização.',
+  checklist: '<b>Checklist Rápido:</b> Lista numerada de itens — ótimo para retenção (pessoas assistem até o fim para ver todos os itens).',
+};
+
+const ctaTextos = {
+  seguir: 'Me siga para mais conteúdos como esse! 👍',
+  comentar: 'Comenta aqui se você já passou por isso!',
+  whatsapp: 'Tem dúvidas? Manda mensagem no WhatsApp!',
+  salvar: 'Salva esse vídeo para não esquecer! 📌',
+};
+
+function setTipo(t) {
+  tipoAtual = t;
+  document.querySelectorAll('.tab').forEach((tab,i) => {
+    const tipos = ['explicativo','mito','storytelling','humor','checklist'];
+    tab.className = 'tab' + (tipos[i] === t ? ' ativo' : '');
+  });
+  document.getElementById('info-tipo').innerHTML = infoTipos[t];
+}
+
+function v(id) { return (document.getElementById(id)?.value || '').trim(); }
+
+function gerarBlocos(tipo, tema, pontos, duracao, tom, cta) {
+  const ctaTxt = ctaTextos[cta];
+  const dur = parseInt(duracao);
+  const blocos = [];
+
+  // Gancho (sempre 0-3s)
+  let gancho = '';
+  if (tipo === 'mito') gancho = `"${tema}" — ISSO É MITO! 🚫`;
+  else if (tipo === 'humor') gancho = `Você já passou por isso? 😅`;
+  else if (tipo === 'storytelling') gancho = `Outro dia atendi um caso sobre: ${tema}`;
+  else if (tipo === 'checklist') gancho = `${pontos.length} coisas que você PRECISA saber sobre ${tema.toLowerCase()}`;
+  else gancho = `Você sabia? ${tema}`;
+
+  if (tom === 'energetico') gancho = gancho.toUpperCase().includes('!') ? gancho : gancho + ' 🔥';
+  if (tom === 'bahiano') gancho = `Ô psit! ${gancho}`;
+
+  blocos.push({ tipo:'gancho', icone:'🎬', titulo:'Gancho (0-3s)', tempo:'0-3s', texto: gancho, visual:'Olhar direto pra câmera, tom de impacto. Texto na tela com a frase do gancho.' });
+
+  // Desenvolvimento
+  if (tipo === 'checklist' && pontos.length > 0) {
+    pontos.forEach((p, i) => {
+      const inicioSeg = 3 + Math.floor((dur-6) * i / pontos.length);
+      const fimSeg = 3 + Math.floor((dur-6) * (i+1) / pontos.length);
+      blocos.push({ tipo:'item', icone:`${i+1}️⃣`, titulo:`Item ${i+1}`, tempo:`${inicioSeg}-${fimSeg}s`, texto: p, visual:'Texto na tela numerado, troca de plano/B-roll relacionado.' });
+    });
+  } else if (tipo === 'mito') {
+    blocos.push({ tipo:'desenvolvimento', icone:'❌', titulo:'O Mito', tempo:'3-8s', texto: `Muita gente acredita que: ${tema}`, visual:'Texto em vermelho/X na tela.' });
+    blocos.push({ tipo:'desenvolvimento', icone:'✅', titulo:'A Verdade', tempo:'8-20s', texto: pontos.join('\n'), visual:'Texto em verde/check na tela. Troca de cenário ou expressão facial.' });
+  } else if (tipo === 'storytelling') {
+    blocos.push({ tipo:'desenvolvimento', icone:'📖', titulo:'O Caso', tempo:'3-15s', texto: pontos.join('\n'), visual:'Tom narrativo, pausas para criar suspense.' });
+    blocos.push({ tipo:'desenvolvimento', icone:'⚖️', titulo:'A Solução', tempo:'15-25s', texto: 'Veja como resolvemos essa situação e qual foi o resultado.', visual:'Mudança de tom — de tensão para resolução.' });
+  } else if (tipo === 'humor') {
+    blocos.push({ tipo:'desenvolvimento', icone:'😂', titulo:'A Situação', tempo:'3-15s', texto: pontos.join('\n'), visual:'Expressões exageradas, cortes rápidos, trilha sonora de humor.' });
+    blocos.push({ tipo:'desenvolvimento', icone:'⚖️', titulo:'A Virada Jurídica', tempo:'15-22s', texto: 'Mas juridicamente, é assim que funciona...', visual:'Tom mais sério, transição visual.' });
+  } else {
+    pontos.forEach((p, i) => {
+      const inicioSeg = 3 + Math.floor((dur-6) * i / Math.max(pontos.length,1));
+      const fimSeg = 3 + Math.floor((dur-6) * (i+1) / Math.max(pontos.length,1));
+      blocos.push({ tipo:'desenvolvimento', icone:'💡', titulo:`Ponto ${i+1}`, tempo:`${inicioSeg}-${fimSeg}s`, texto: p, visual:'Texto na tela destacando a informação principal.' });
+    });
+  }
+
+  // CTA final
+  blocos.push({ tipo:'cta', icone:'📢', titulo:`CTA Final (últimos 3-5s)`, tempo:`${dur-5}-${dur}s`, texto: ctaTxt, visual:'Seta apontando para botão de seguir/comentar, ou texto piscando.' });
+
+  return blocos;
+}
+
+function gerar() {
+  const tema = v('tema') || 'Tema do vídeo';
+  const pontosTxt = v('pontos');
+  const pontos = pontosTxt ? pontosTxt.split('\n').map(p=>p.trim()).filter(Boolean) : ['Ponto principal do conteúdo'];
+  const duracao = document.getElementById('duracao').value;
+  const tom = document.getElementById('tom').value;
+  const cta = document.getElementById('cta').value;
+
+  const blocos = gerarBlocos(tipoAtual, tema, pontos, duracao, tom, cta);
+
+  // Timeline
+  const tl = document.getElementById('timeline');
+  tl.innerHTML = '';
+  blocos.forEach(b => {
+    const item = document.createElement('div');
+    item.className = 'tl-item';
+    item.innerHTML = `
+      <div class="tl-marker"><div class="tl-icon">${b.icone}</div></div>
+      <div class="tl-content">
+        <div class="tl-titulo">${b.titulo}<span class="tl-tempo">${b.tempo}</span></div>
+        <div class="tl-texto">${b.texto}</div>
+        <div class="tl-visual">🎥 ${b.visual}</div>
+      </div>`;
+    tl.appendChild(item);
+  });
+
+  // Roteiro completo (texto)
+  const linhas = [`ROTEIRO: ${tema}`, `Duração: ${duracao}s | Tom: ${document.getElementById('tom').selectedOptions[0].text}`, ''];
+  blocos.forEach(b => {
+    linhas.push(`[${b.tempo}] ${b.titulo}`);
+    linhas.push(b.texto);
+    linhas.push(`🎥 Visual: ${b.visual}`);
+    linhas.push('');
+  });
+  document.getElementById('rc-texto').textContent = linhas.join('\n').trim();
+
+  document.getElementById('resultado').classList.add('visible');
+  document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' });
+}
+
+function copiarRoteiro() {
+  navigator.clipboard.writeText(document.getElementById('rc-texto').textContent).then(() => {
+    const btn = document.querySelector('button[onclick="copiarRoteiro()"]');
+    btn.textContent = '✅ Copiado!';
+    setTimeout(() => btn.textContent = '📋 Copiar tudo', 2000);
+  });
+}
+
+// Init
+setTipo('explicativo');
+</script>
+</body>
+</html>
